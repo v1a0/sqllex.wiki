@@ -70,7 +70,8 @@ Imagine you need create some database, with structure like:
 </table>
 
 
-<small><a href="#just_code_1">I don't need explains, just show me the code</a> </small>
+[I don't need explains, just show me the code](#Code)
+
 
 ```python
 """
@@ -190,6 +191,8 @@ print(users_group_1)
 <details>
 <summary id="just_code_1">Code without comments</summary>
 
+
+
 ```python
 
 from sqllex import *
@@ -255,7 +258,7 @@ print(users_group_1)
 ### Congratulation, now you know basic SQLite3x methods! Explore more features and method on the links down below.
 
 
-## Public methods:
+## Public SQLite3x methods:
 
 - insert
 - insertmany
