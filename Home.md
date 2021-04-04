@@ -70,6 +70,7 @@ Imagine you need create some database, with structure like:
 </table>
 
 
+<small><a href="#just_code_1">I don't need explains, just show me the code</a> </small>
 
 ```python
 """
@@ -185,6 +186,71 @@ print(users_group_1)
 # It'll print:
 # ['User_0', 'User_3', 'User_6', 'User_9']
 ```
+
+<details>
+<summary id="just_code_1">Code without comments</summary>
+
+```python
+
+from sqllex import *
+
+
+db = SQLite3x(path='my_awesome_db.db')
+
+db.create_table(
+    'groups',  # here is name of table
+    {           # here is table structure
+        'id': [INTEGER, PRIMARY_KEY, UNIQUE],   # group id
+        'name': [TEXT, NOT_NULL, DEFAULT, 'Unknown']    # group name
+    }
+)
+
+db.create_table(
+    name='users',
+    columns={
+        'id': [INTEGER, PRIMARY_KEY, UNIQUE],
+        'username': [TEXT, NOT_NULL, DEFAULT, 'Unknown'],
+        'user_group': INTEGER,
+        FOREIGN_KEY: {
+            "user_group": ["groups", "id"]
+        }
+    })
+
+db.insert('groups', id=1, name="Admin")
+
+db.insert('groups', [2, "User"])
+
+db.insert('groups', 3, 'Guest')
+
+
+users_list = [
+    [0, "User_0", 1],
+    [1, "User_1", 2],
+    [2, "User_2", 3],
+    [3, "User_3", 1],
+    [4, "User_4", 2],
+    [5, "User_5", 3],
+    [6, "User_6", 1],
+    [7, "User_7", 2],
+    [8, "User_8", 3],
+    [9, "User_9", 1],
+]
+
+db.insertmany('users', users_list)
+
+users_in_db = db.select('username', 'users')
+
+print(users_in_db)
+
+users_group_1 = db.select(
+    'username', 'users',
+    where={'user_group': 1}
+)
+
+print(users_group_1)
+```
+</details>
+
 
 ### Congratulation, now you know basic SQLite3x methods! Explore more features and method on the links down below.
 
