@@ -47,20 +47,20 @@ Imagine you need create some database, with structure like:
         <tr>
             <td rowspan=2><b>Groups</b></td>
             <td rowspan=1>id</td>
-            <td><code>INTEGER PRIMARY_KEY UNIQUE</code></td>
+            <td><code>INTEGER PRIMARY KEY UNIQUE</code></td>
         </tr>
         <tr>
             <td>name</td>
-            <td><code>TEXT NOT_NULL DEFAULT 'Unknown'</code></td>
+            <td><code>TEXT NOT NULL DEFAULT 'Unknown'</code></td>
         </tr>
         <tr>
             <td rowspan=3><b>Users</b></td>
             <td>id</td>
-            <td><code>INTEGER PRIMARY_KEY UNIQUE</code></td>
+            <td><code>INTEGER PRIMARY KEY UNIQUE</code></td>
         </tr>
         <tr>
             <td>username</td>
-            <td><code>TEXT NOT_NULL</code></td>
+            <td><code>TEXT NOT NULL</code></td>
         </tr>
         <tr>
             <td>user_group</td>
