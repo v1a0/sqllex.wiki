@@ -20,9 +20,9 @@ Here you can find some explanations and examples for Sqllex lib. <br>
 
 ### What the heck is Sqllex? 🤔
 
-Sqllex it's python library created to make it easier for developers to interact with databases.
-Currently it supports only SQLite databases but we plan to expand this list soon. SQLite is a nice and simple tool for
-admining databases and Sqllex make it even more easier and comfortable.
+Sqllex is a python library created to make it easier for developers to interact with databases.
+Currently it supports only SQLite databases but we’re planning to expand this list soon. 
+SQLite is a nice and simple tool for admining databases, but Sqllex makes it even more easy and comfortable.
 
 It'll be a lot easier to show then explain.
 
