@@ -27,8 +27,8 @@ admining databases and Sqllex make it even more easier and comfortable.
 It'll be a lot easier to show then explain.
 
 
-
-# Examples
+# SQLite3x
+## Examples
 Imagine you need create some database, with structure like:
 
 
@@ -125,6 +125,7 @@ db.create_table(
 """
 
 # Record some groups for the first
+
 db.insert('groups', id=1, name="Admin") # You can add data like this 
 
 db.insert('groups', [2, "User"])    # Or like this
@@ -157,110 +158,38 @@ db.insertmany('users', users_list)
 # Done!
 
 
+"""
+    Now we need to take it back by select method (as SQL-like SELECT)
+"""
+
+# SELECT (what) FROM (where)
+users_in_db = db.select('username', 'users')
+
+print(users_in_db)
+# It'll print:
+# ['User_0', 'User_1', 'User_2', 'User_3', 'User_4', 'User_5', 'User_6', 'User_7', 'User_8', 'User_9']
+
+
+"""
+    Prefect, and now select some specific records 
+    (only usernames where group_id parameter equalised 1)
+"""
+
+
+users_group_1 = db.select(
+    'username', 'users',
+    where={'user_group': 1}
+)
+
+print(users_group_1)
+# It'll print:
+# ['User_0', 'User_3', 'User_6', 'User_9']
 ```
 
+### Congratulation, now you know basic SQLite3x methods! Explore more features and method on the links down below.
 
 
-
-
-What if I have LARGE dataset to insert? Still easy.
-
-```python
-...
-# Your awesome dataset
-dataset = [
-    [3, "pi", 0],
-    [1, "pi", 1],
-    [4, "pi", 2],
-    [1, "pi", 3],
-    [5, "pi", 4],
-    [9, "pi", 5],
-    [2, "pi", 6],
-    ...
-]
-
-# One line
-db.insertmany('math', dataset)
-
-# Done
-```
-
-# Advances
-
-Ok ok, what if you are SUPER_PRO_1337_SQL_GOY, and you need 100% of SQL features. Check this out.
-
-```python
-from sqllex import *
-
-db = SQLite3x(
-    path='./path/my_awesome.db',
-    template={
-        "groups": {
-            "group_id": [INTEGER, PRIMARY_KEY, UNIQUE],
-            "name": [TEXT, NOT_NULL, DEFAULT, 'Unknown'],
-        }
-    }
-)
-
-# Insert some groups into groups table
-db.insertmany(
-    'groups',
-    group_id=[1, 2],
-    name=["Admin", "User"],
-)
-
-
-# Let's create a new table with some FOREIGN_KEYs
-db.create_table(
-    name='users',
-    columns={
-        "username": [TEXT, NOT_NULL, DEFAULT, 'Unknown'],
-        "group_id": INTEGER,
-        FOREIGN_KEY: {
-            "group_id": ["groups", "group_id"]
-        },
-    },
-    without_rowid=True,
-    as_=__something__
-)
-
-# Insert some users into users table
-db.insertmany(
-    table='users',
-    username=['User_1', 'User_2', 'User_3', 'User_4', 'User_5', 'User_6'],
-    group_id=[1, 2, 1, 1, 2, 2]
-)
-
-db.insert(
-    or_=REPLACE,
-    table='users',
-    username='User_4',
-    group_id=1,
-)
-
-# ANd now take it back whith some conditions
-users = db.select(
-    select='username',
-    table='users',
-    where={
-        'group_id': 2
-    },
-    order_by={
-        'username': 'DESC'
-    },
-    with_=__something__,
-    limit=10,
-    offset=1,
-    execute=True,
-)
-
-# and do your business ...
-```
-
-
-## SQLite3x 
-
-### Public methods:
+## Public methods:
 
 - insert
 - insertmany
