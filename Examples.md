@@ -1,5 +1,5 @@
 # SQLite3x
-## Examples
+
 Imagine you need create some database, with structure like:
 
 
