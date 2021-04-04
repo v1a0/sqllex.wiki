@@ -45,7 +45,7 @@ Imagine you need create some database, with structure like:
     </thead>
     <tbody>
         <tr>
-            <td rowspan=2>Groups</td>
+            <td rowspan=2><b>Groups</b></td>
             <td rowspan=1>id</td>
             <td><code>INTEGER PRIMARY_KEY UNIQUE</code></td>
         </tr>
@@ -54,7 +54,7 @@ Imagine you need create some database, with structure like:
             <td><code>TEXT NOT_NULL DEFAULT 'Unknown'</code></td>
         </tr>
         <tr>
-            <td rowspan=3>Users</td>
+            <td rowspan=3><b>Users</b></td>
             <td>id</td>
             <td><code>INTEGER PRIMARY_KEY UNIQUE</code></td>
         </tr>
@@ -69,55 +69,99 @@ Imagine you need create some database, with structure like:
     </tbody>
 </table>
 
-That's how your code will look like.
+
 
 ```python
+"""
+    For the first, you need to import * (all) from Sqllex lib and init your database
+"""
+
+
+# import * (all) from Sqllex
 from sqllex import *
 
-# Create some database, with simple structure
-db = SQLite3x(
-    path='my_data.db',
-    template= {
-        "users": {
-            "username": [TEXT, NOT_NULL],
-            "age": INTEGER,
-        }
+# Init-ing your databse
+db = SQLite3x(path='my_awesome_db.db')
+
+
+"""
+    Ok, now we need to create your tables into a database, 
+    use create_table method (as SQL-like CREATE TABLE)
+"""
+
+
+# Creating Groups table
+db.create_table(
+    'groups',  # here is name of table
+    {           # here is table structure
+        'id': [INTEGER, PRIMARY_KEY, UNIQUE],   # group id
+        'name': [TEXT, NOT_NULL, DEFAULT, 'Unknown']    # group name
     }
 )
 
-# Insert some data
-db.insert('users', ['Sqllex', 33])
 
-# Take it back
-users = db.select('username', from_table='users', where={'age': 33})
+"""
+    And one more table
+"""
 
-print(users)  # [('Squllex',)]
-```
-
-
-Ok, what if you need more complex structure with FOREIGN KEYs? Not a big deal.
-
-```python
-from sqllex import *
-
-DB_TEMPLATE = {
-    "groups": {
-        "group_id": [INTEGER, PRIMARY_KEY, UNIQUE],
-        "name": [TEXT, NOT_NULL, DEFAULT, 'Unknown'],
-    },
-
-    "users": {
-        "username": [TEXT, NOT_NULL],
-        "group_id": INTEGER,
-
+db.create_table(
+    name='users',  # here is name of table
+    columns={
+        'id': [INTEGER, PRIMARY_KEY, UNIQUE],   # user id
+        'username': [TEXT, NOT_NULL, DEFAULT, 'Unknown'],    # user name
+        'user_group': INTEGER,  # the group the user belongs to 
         FOREIGN_KEY: {
-            "group_id": ["groups", "group_id"]
-        },
-    }
-}
+            "user_group": ["groups", "id"]  # link to table groups, column id
+        }
+    })
 
-# and do your business ...
+
+"""
+    Well done, now let's add some groups and some users indo your database
+    For example:
+        1: Admin 
+        2: User
+        3: Guest
+"""
+
+# Record some groups for the first
+db.insert('groups', id=1, name="Admin") # You can add data like this 
+
+db.insert('groups', [2, "User"])    # Or like this
+
+db.insert('groups', 3, 'Guest')    # Or like this
+
+
+"""
+    Now let's add many users
+"""
+
+
+# Here we have a list of users in format: [id, name, group_id]
+users_list = [
+    [0, "User_0", 1],
+    [1, "User_1", 2],
+    [2, "User_2", 3],
+    [3, "User_3", 1],
+    [4, "User_4", 2],
+    [5, "User_5", 3],
+    [6, "User_6", 1],
+    [7, "User_7", 2],
+    [8, "User_8", 3],
+    [9, "User_9", 1],
+]
+
+# Insert it by one line
+db.insertmany('users', users_list)
+
+# Done!
+
+
 ```
+
+
+
+
 
 What if I have LARGE dataset to insert? Still easy.
 
