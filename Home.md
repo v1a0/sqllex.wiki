@@ -203,8 +203,8 @@ db = SQLite3x(path='my_awesome_db.db')
 db.create_table(
     'groups',  # here is name of table
     {           # here is table structure
-        'id': [INTEGER, PRIMARY_KEY, UNIQUE],   # group id
-        'name': [TEXT, NOT_NULL, DEFAULT, 'Unknown']    # group name
+        'id': [INTEGER, PRIMARY_KEY, UNIQUE],
+        'name': [TEXT, NOT_NULL, DEFAULT, 'Unknown']
     }
 )
 
