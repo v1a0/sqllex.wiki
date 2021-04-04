@@ -111,7 +111,7 @@ db.create_table(
     columns={
         'id': [INTEGER, PRIMARY_KEY, UNIQUE],                # user id
         'username': [TEXT, NOT_NULL, DEFAULT, 'Unknown'],    # user name
-        'user_group': INTEGER,                               # the group the user belongs to 
+        'user_group': INTEGER,                               # the group user belongs to 
         FOREIGN_KEY: {
             "user_group": ["groups", "id"]                   # link to table groups, column id
         }
@@ -119,7 +119,7 @@ db.create_table(
 
 
 """
-    Well done, now let's add some groups and some users indo your database
+    Well done, now let's add some groups and some users into your database
     For example:
         1: Admin 
         2: User
@@ -174,7 +174,7 @@ print(users_in_db)
 
 """
     Prefect, and now select some specific records 
-    (only usernames where group_id parameter equalised 1)
+    (only usernames where group_id parameter equalized 1)
 """
 
 
