@@ -94,10 +94,10 @@ db = SQLite3x(path='my_awesome_db.db')
 
 # Creating Groups table
 db.create_table(
-    'groups',  # here is name of table
-    {           # here is table structure
-        'id': [INTEGER, PRIMARY_KEY, UNIQUE],   # group id
-        'name': [TEXT, NOT_NULL, DEFAULT, 'Unknown']    # group name
+    'groups',                                            # here is name of table
+    {                                                    # here is table structure
+        'id': [INTEGER, PRIMARY_KEY, UNIQUE],            # group id
+        'name': [TEXT, NOT_NULL, DEFAULT, 'Unknown']     # group name
     }
 )
 
@@ -109,11 +109,11 @@ db.create_table(
 db.create_table(
     name='users',  # here is name of table
     columns={
-        'id': [INTEGER, PRIMARY_KEY, UNIQUE],   # user id
+        'id': [INTEGER, PRIMARY_KEY, UNIQUE],                # user id
         'username': [TEXT, NOT_NULL, DEFAULT, 'Unknown'],    # user name
-        'user_group': INTEGER,  # the group the user belongs to 
+        'user_group': INTEGER,                               # the group the user belongs to 
         FOREIGN_KEY: {
-            "user_group": ["groups", "id"]  # link to table groups, column id
+            "user_group": ["groups", "id"]                   # link to table groups, column id
         }
     })
 
@@ -130,9 +130,9 @@ db.create_table(
 
 db.insert('groups', id=1, name="Admin") # You can add data like this 
 
-db.insert('groups', [2, "User"])    # Or like this
+db.insert('groups', [2, "User"])        # Or like this
 
-db.insert('groups', 3, 'Guest')    # Or like this
+db.insert('groups', 3, 'Guest')         # Or like this
 
 
 """
@@ -201,8 +201,8 @@ from sqllex import *
 db = SQLite3x(path='my_awesome_db.db')
 
 db.create_table(
-    'groups',  # here is name of table
-    {           # here is table structure
+    'groups',
+    {
         'id': [INTEGER, PRIMARY_KEY, UNIQUE],
         'name': [TEXT, NOT_NULL, DEFAULT, 'Unknown']
     }
