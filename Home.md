@@ -25,3 +25,35 @@ Currently it supports only SQLite databases but we plan to expand this list soon
 admining databases and Sqllex make it even more easier and comfortable.
 
 It'll be a lot easier to show then explain.
+
+
+
+# Examples
+
+
+## SQLite3x 
+
+### Public methods:
+
+- insert
+- insertmany
+- update
+- replace
+- select
+- - select_distinct
+- - select_all
+- markup
+- create_table
+- - create_temp_table
+- - create_temporary_table
+- delete
+- drop
+- get_columns
+- pragma
+- - foreign_keys
+- - journal_mode
+- - table_info
+- execute
+- executemany
+
+
