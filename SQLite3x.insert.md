@@ -41,7 +41,7 @@ from sqllex import *
 db = SQLite3x(path='database.db')
 
 db.create_table(
-    'user',
+    'users',
     {
         'id': [INTEGER, PRIMARY_KEY, UNIQUE],
         'name': [TEXT, NOT_NULL, DEFAULT, 'Unknown']
