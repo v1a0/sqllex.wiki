@@ -6,7 +6,7 @@
 
 ## About
 
-Method to INSERT many values into db's table.
+Method to INSERT many values into db's table. The same as regular insert but for lists of inserting values.
 
 ```python
 def insertmany(self,
@@ -16,8 +16,6 @@ def insertmany(self,
                **kwargs: Any
                ) -> Union[None, SQLStatement]:
 ```
-
->The same as regular insert but for lists of inserting values
 
 >:param TABLE: Table name for inserting
 
