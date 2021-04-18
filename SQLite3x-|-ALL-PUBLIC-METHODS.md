@@ -23,7 +23,7 @@
 - [executemany](https://github.com/V1A0/sqllex/wiki/SQLite3x.executemany)
 
 
-# insert
+# [insert](https://github.com/V1A0/sqllex/wiki/SQLite3x.insert)
 
             INSERT data into db's table
 
@@ -31,7 +31,7 @@
             :param or_: Optional parameter. If INSERT failed, type OrOptionsType
             :param with_: Optional parameter.
 
-# insertmany
+# [insertmany](https://github.com/V1A0/sqllex/wiki/SQLite3x.insertmany)
 
 
             INSERT many data into db's table.
@@ -43,7 +43,7 @@
 
 
 
-# update
+# [update](https://github.com/V1A0/sqllex/wiki/SQLite3x.update)
 
             UPDATE table_name SET column_name=something WHERE x=y and more complex requests
 
@@ -54,7 +54,7 @@
             :param execute: execute script and return db's answer (True) or return script (False)
             :param with_: with_statement
 
-# replace
+# [replace](https://github.com/V1A0/sqllex/wiki/SQLite3x.replace)
 
             REPLACE data into db's table
 
@@ -62,7 +62,7 @@
             :param with_: Optional parameter.
 
 
-# select
+# [select](https://github.com/V1A0/sqllex/wiki/SQLite3x.select)
 
             SELECT data from table
 
@@ -80,7 +80,7 @@
 
 ## select_distinct
 ## select_all
-# markup
+# [markup](https://github.com/V1A0/sqllex/wiki/SQLite3x.markup)
 
 
             Mark up table by template
@@ -88,7 +88,7 @@
             :param template: Structure of database (DBTemplateType)
 
 
-# create_table
+# [create_table](https://github.com/V1A0/sqllex/wiki/SQLite3x.create_table)
 
             CREATE TABLE table-name
 
@@ -104,7 +104,7 @@
 
 ## create_temp_table
 ## create_temporary_table
-# delete
+# [delete](https://github.com/V1A0/sqllex/wiki/SQLite3x.delete)
 
             DELETE FROM table WHERE {something}
 
@@ -112,7 +112,7 @@
             :param where: where_statement
             :param with_: with_statement
 
-# drop
+# [drop](https://github.com/V1A0/sqllex/wiki/SQLite3x.drop)
 
             DROP TABLE (IF EXIST) table_name
 
@@ -128,7 +128,7 @@
 
             :return: List[List] of columns
 
-# pragma
+# [pragma](https://github.com/V1A0/sqllex/wiki/SQLite3x.pragma)
 
             Set PRAGMA params
 
@@ -138,11 +138,11 @@
                             > db.pragma(foreign_keys="ON")
 
 
-## foreign_keys
-## journal_mode
-## table_info
+## [foreign_keys](https://github.com/V1A0/sqllex/wiki/SQlite3x.pragma#sqlite3xforeign_keys)
+## [journal_mode](https://github.com/V1A0/sqllex/wiki/SQlite3x.pragma#sqlite3xjournal_mode)
+## [table_info](https://github.com/V1A0/sqllex/wiki/SQlite3x.pragma#sqlite3xtable_info)
 
-# execute
+# [execute](https://github.com/V1A0/sqllex/wiki/SQLite3x.execute)
 
             Child method of _execute_stmt_ method
 
@@ -152,7 +152,7 @@
 
             :return: Database answer if it has
 
-# executemany
+# [executemany](https://github.com/V1A0/sqllex/wiki/SQLite3x.executemany)
 
 
             Child method of __executemany__ method
