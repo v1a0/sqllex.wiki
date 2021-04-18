@@ -61,6 +61,8 @@ db.insert(
     id=5, name="User5"
 )
 
+db.insert('user', name="User6")
+
 ```
 
 Read also:
