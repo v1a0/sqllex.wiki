@@ -10,9 +10,9 @@ Method to INSERT many values into db's table. Same as [SQLite3x.create_table](ht
 
 
 ```python
-    def markup(self,
-               template: DBTemplateType
-               ):
+def markup(self,
+           template: DBTemplateType
+           ):
 ```
 
 
