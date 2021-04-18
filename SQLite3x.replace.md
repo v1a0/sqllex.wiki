@@ -1,6 +1,6 @@
 <div align="center">
 
-# SQLite3x.insert
+# SQLite3x.replace
 
 </div><br>
 
