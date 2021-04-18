@@ -39,7 +39,7 @@ db.execute(
     CREATE TABLE users (
         id INTEGER PRIMARY KEY UNIQUE,
         name TEXT
-    );
+    )
     """
 )
 
