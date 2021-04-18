@@ -1,5 +1,5 @@
 
-## Public SQLite3x methods:
+# SQLite3x
 
 - [insert](https://github.com/V1A0/sqllex/wiki/SQLite3x.insert)
 - [insertmany](https://github.com/V1A0/sqllex/wiki/SQLite3x.insertmany)
@@ -162,5 +162,4 @@
             :param request: Instead of script and values might execute full request
 
             :return: Database answer if it has
-
 
