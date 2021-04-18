@@ -47,9 +47,9 @@ db.markup(
 
 # database.db
 #
-# - test_table
-# - - test_column_1
-# - - test_column_2
+# - table
+# - - column_1
+# - - column_2
 
 
 db.markup(
