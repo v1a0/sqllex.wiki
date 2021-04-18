@@ -21,8 +21,8 @@ Here you can find some explanations and examples for Sqllex lib. <br>
 ### What the heck is Sqllex? 🤔
 
 Sqllex is a python library created to make it easier for developers to interact with databases.
-Currently it supports only SQLite databases but we’re planning to expand this list soon. 
-SQLite is a nice and simple tool for admining databases, but Sqllex makes it even more easy and comfortable.
+Currently, it supports only SQLite databases, but we’re planning to expand this list soon. 
+SQLite is a nice and simple tool for administrating databases, but Sqllex makes it even more easy and comfortable.
 
 It'll be a lot easier to show then explain.
 
@@ -180,7 +180,7 @@ print(users_in_db)
 
 users_group_1 = db.select(
     'username', 'users',
-    where={'user_group': 1}
+    WHERE={'user_group': 1}
 )
 
 print(users_group_1)
@@ -247,7 +247,7 @@ print(users_in_db)
 
 users_group_1 = db.select(
     'username', 'users',
-    where={'user_group': 1}
+    WHERE={'user_group': 1}
 )
 
 print(users_group_1)
