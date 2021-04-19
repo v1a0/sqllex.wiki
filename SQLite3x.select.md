@@ -10,24 +10,23 @@ Method to SELECT data from table
 
 ```python
 def select(self,
-           SELECT: Union[List[str], str] = None,
            TABLE: str = None,
-           FROM: str = None,
+           SELECT: Union[List[str], str] = None,
            WHERE: WhereType = None,
            WITH: WithType = None,
            ORDER_BY: OrderByType = None,
            LIMIT: LimitOffsetType = None,
            OFFSET: LimitOffsetType = None,
            execute: bool = True,
+           FROM: str = None,
            **kwargs
            ) -> Union[SQLStatement, List[List]]:
 ```
 
-> :param SELECT: columns to select. Value '*' by default
 
 > :param TABLE: table for selection
 
-> :param FROM: table for selection
+> :param SELECT: columns to select. Value '*' by default
 
 > :param WHERE: optional parameter for conditions, example: {'name': 'Alex', 'group': 2}
 
@@ -40,6 +39,8 @@ def select(self,
 > :param OFFSET: optional parameter for conditions, example: 5
 
 > :param :param execute: Execute script and return db's answer if True, return script if False
+
+> :param FROM: table for selection
 
 > :return: List[List] of selects
 
@@ -63,15 +64,18 @@ db.create_table(
 
 ...
 
-db.select(ALL, 'users')
+db.select('users', ALL)
 
 db.select(FROM='users')
 
-db.select(ALL, 'users', ORDER_BY='age')
+
+db.select('users')
+
+db.select('users', ALL, ORDER_BY='age')
 
 db.select(
-    SELECT='name',
     TABLE='users',
+    SELECT='name',
     WHERE={
         'age': 10,    # where age = 10
     },
@@ -116,8 +120,8 @@ db.select(
 
 
 db.select(
-    SELECT=['id', 'name'],
     FROM='users',
+    SELECT=['id', 'name'],
     WHERE={
         'age': ['>', 10],       # where age > 10
         'group': ['!=', 1]      # where group != 1
@@ -129,8 +133,8 @@ db.select(
 
 
 db.select(
-    SELECT=ALL,
     TABLE='users',
+    SELECT=ALL,
     WHERE={
         'age': ['=', 10],       # where age = 10
         'group': ['<>', 1]      # where group <> 1
