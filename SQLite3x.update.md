@@ -49,11 +49,25 @@ db.create_table(
 
 ...
 
+db.update(
+    'users',                            # table name
+    ['username', 'Updated_name_0'],     # set username 'Updated_name_0'
+    ['id', 1]                           # where id == 1
+)
+
+
+
+db.update(
+    'users',                            # table name
+    ['username', 'Updated_name_1'],     # set username 'Updated_name_1'
+    ['id', ['>', 1]]                    # where id > 1
+)
+
 
 db.update(
     'users',
     SET={
-        'name': 'NEW_name_User1'
+        'name': 'Updated_name_1'
     },
     WHERE={
         'id': 1
@@ -63,7 +77,7 @@ db.update(
 db.update(
     'users',
     SET={
-        'name': 'NEW_name_User_<_2'
+        'name': 'Updated_name_<_2'
     },
     WHERE={
         'id': ['<', 2]
@@ -73,7 +87,7 @@ db.update(
 db.update(
     'users',
     SET={
-        'name': 'NEW_name_User_!=_1_and_2'
+        'name': 'Updated_name_!=_1_and_2'
     },
     WHERE={
         'id': ['!=', [1,2]]
@@ -83,7 +97,7 @@ db.update(
 
 db.update(
     'users',
-    SET=['name', 'NEW_name_User4'],
+    SET=['name', 'Updated_name_4'],
     WHERE=['id', 4]
 )
 
