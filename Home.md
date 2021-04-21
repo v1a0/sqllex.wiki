@@ -164,8 +164,8 @@ db.insertmany('users', users_list)
     Now we need to take it back by select method (as SQL-like SELECT)
 """
 
-# SELECT (what) FROM (where)
-users_in_db = db.select('username', 'users')
+# SELECT FROM (table) (what)
+users_in_db = db.select('users', 'username')
 
 print(users_in_db)
 # It'll print:
@@ -179,7 +179,7 @@ print(users_in_db)
 
 
 users_group_1 = db.select(
-    'username', 'users',
+    'users', 'username',
     WHERE={'user_group': 1}
 )
 
@@ -241,12 +241,12 @@ users_list = [
 
 db.insertmany('users', users_list)
 
-users_in_db = db.select('username', 'users')
+users_in_db = db.select('users', 'username')
 
 print(users_in_db)
 
 users_group_1 = db.select(
-    'username', 'users',
+    'users', 'username', 
     WHERE={'user_group': 1}
 )
 
