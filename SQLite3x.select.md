@@ -155,7 +155,7 @@ db.select(
         FROM=['users', AS, 'us'],                                         # FROM users AS us 
         JOIN=[                                                            # JOIN 
             ['groups', AS, 'gr', ON, 'us.group_id == gr.group_id'],       ## INNER JOIN groups AS gr ON us.group_id == gr.group_id
-            [INNER_JOIN, 'about', 'ab', ON, 'ab.group_id == gr.group_id'] ## INNER JOIN about ab ON ab.group_id == gr.group_id 
+            [CROSS_JOIN, 'about', 'ab', ON, 'ab.group_id == gr.group_id'] ## INNER JOIN about ab ON ab.group_id == gr.group_id 
         ],
         WHERE={'username': 'user_1'}                                      # # WHERE (username='user_1')
     )
@@ -164,7 +164,7 @@ db.select(
 # SELECT username, group_name, description 
 # FROM users AS us 
 # INNER JOIN groups AS gr ON us.group_id == gr.group_id 
-# INNER JOIN about ab ON ab.group_id == gr.group_id 
+# CROSS_JOIN about ab ON ab.group_id == gr.group_id 
 # WHERE (username='user_1')
 
 ```
