@@ -19,6 +19,7 @@ def select(self,
            OFFSET: LimitOffsetType = None,
            execute: bool = True,
            FROM: str = None,
+           JOIN: Union[str, List[str], List[List[str]]] = None,
            **kwargs
            ) -> Union[SQLStatement, List[List]]:
 ```
@@ -31,6 +32,8 @@ def select(self,
 > :param WHERE: optional parameter for conditions, example: {'name': 'Alex', 'group': 2}
 
 > :param WITH: with_statement
+
+> :param JOIN: optional parameter for joining data from other tables ['groups'],
 
 > :param ORDER_BY: optional parameter for conditions, example: {'name': ['NULLS', 'LAST']}
 
@@ -143,6 +146,26 @@ db.select(
     LIMIT=50,
     OFFSET=20
 )
+
+
+# For some another table
+
+db.select(
+        SELECT=['username', 'group_name', 'description'],                 # SELECT username, group_name, description 
+        FROM=['users', AS, 'us'],                                         # FROM users AS us 
+        JOIN=[                                                            # JOIN 
+            ['groups', AS, 'gr', ON, 'us.group_id == gr.group_id'],       ## INNER JOIN groups AS gr ON us.group_id == gr.group_id
+            [INNER_JOIN, 'about', 'ab', ON, 'ab.group_id == gr.group_id'] ## INNER JOIN about ab ON ab.group_id == gr.group_id 
+        ],
+        WHERE={'username': 'user_1'}                                      # # WHERE (username='user_1')
+    )
+
+# Same as SQL script like
+# SELECT username, group_name, description 
+# FROM users AS us 
+# INNER JOIN groups AS gr ON us.group_id == gr.group_id 
+# INNER JOIN about ab ON ab.group_id == gr.group_id 
+# WHERE (username='user_1')
 
 ```
 
