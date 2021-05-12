@@ -1,9 +1,8 @@
 <div align="center">
 
+<img src="https://github.com/v1a0/sqllex/blob/main/pics/sqllex-logo.svg" width="300px">
 
 # Welcome to the Sqllex Wiki! 👋
-
-
 
 <br>
 Here you can find some explanations and examples for Sqllex lib. <br>
