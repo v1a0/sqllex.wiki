@@ -63,7 +63,7 @@ Imagine you need create some database, with structure like:
         </tr>
         <tr>
             <td>user_group</td>
-            <td><code>FOREIGN KEY (user_group) REFERENCES groups (id)</code></td>
+            <td><code>FOREIGN KEY "user_group" REFERENCES groups "id"</code></td>
         </tr>
     </tbody>
 </table>
