@@ -91,11 +91,11 @@ db.select(
     ORDER_BY=[1, 3]
 )
 
-db.select(
-    TABLE='users',
-    WHERE=['age', [10, 11]],    # where age = 10 and 11, wait a sec... i guess i fucked up...
-    ORDER_BY='age'
-)
+# db.select(
+#     TABLE='users',
+#     WHERE=['age', [10, 11]],    # where age = 10 and 11, wait a sec... i guess i fucked up...
+#     ORDER_BY='age'
+# )
 
 db.select(
     FROM='users',
