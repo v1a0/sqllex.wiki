@@ -1,3 +1,5 @@
+### If you never used SQLite before read [this awesome example](https://github.com/v1a0/sqllex/wiki/SQLite3x-%7C-SIMPLEST-EXAMPLE#simplest-sqlite3x-example) 
+
 
 Imagine you need create some database, with structure like:
 
