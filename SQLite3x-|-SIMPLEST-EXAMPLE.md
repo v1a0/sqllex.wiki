@@ -11,6 +11,7 @@ pip install sqllex
 
 <img src="https://raw.githubusercontent.com/v1a0/imgs/main/sqllex/examples/1/py_main.png">
 
+<br><br>
 
 ### And type some code into it
 
@@ -27,6 +28,9 @@ After you run this code you'll see a database file in the same directory as your
 You can open it (by [sqlitebrowser](https://github.com/sqlitebrowser/sqlitebrowser) for example) and make sure it works and it's empty
 
 <img src="https://raw.githubusercontent.com/v1a0/imgs/main/sqllex/examples/1/db_0.png">
+
+
+<br><br>
 
 
 ### Let's add table into this database
@@ -55,6 +59,9 @@ Run it. Done, and results:
 <img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_2.png">
 
 
+<br><br>
+
+
 ### Awesome table created, it's time to insert some data into it
 
 So `insert` into TABLE called `'users'` next data (record): `user_id` in column `id` and `user_name` in column `username` 
@@ -76,6 +83,10 @@ Run it.
 
 And yup, we're in! So now we'll take it back.
 
+
+<br><br>
+
+
 ### Select all records from table
 
 So `select` ALL (by default) form TABLE named `'users'`, save it into var `users` and print it.
@@ -94,6 +105,10 @@ Run it. It returns:
 [1, 'Alex']
 ```
 Great! Now let's add more users.
+
+
+<br><br>
+
 
 ### Insert many data
 
@@ -127,6 +142,10 @@ Returns:
 ```
 
 Perfect!
+
+
+<br><br>
+
 
 ### Little bit more about selects
 
@@ -186,6 +205,10 @@ We got:
 
 Good job!
 
+
+<br><br>
+
+
 ### Mark up one more table and insert data into it
 
 Earlier we got many lists of records, one of this `users_345`
@@ -217,6 +240,9 @@ db.insertmany('some_users', users_345)
 <img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_6.png">
 
 
+<br><br>
+
+
 ### Delete (drop) table
 
 Now lest remove this new table. For this use `drop` method with name of table (`some_users`)
@@ -226,14 +252,38 @@ db.drop('some_users')
 ```
 
 <img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_1.png">
+<img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_4.png">
 
 Cool.
+
+
+<br><br>
+
 
 ### Update data in record
 
 As you see in table `users` first record looks not like an other. I guess we have to fix it. Just updater data of this one record.
 
-```python
+<img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_4.png">
 
+```python
+db.update(
+    TABLE='users',
+    SET=['username', 'User1'],
+    WHERE=['id', 1]
+)
 ``` 
 
+Run it and we got:
+
+<img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_7.png">
+
+
+<br><br>
+
+
+### Super!
+
+### Congratulations you did it! Now you know how to use sqllex and admin sqlite databases!
+
+### Explore more and learn how awesome SQL and SQLLEX is!
