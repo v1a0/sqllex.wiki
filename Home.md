@@ -25,6 +25,7 @@ SQLite is a nice and simple tool for administrating databases, but Sqllex makes 
 
 It'll be a lot easier to show then explain.
 
+### If you never used SQLite before read [this awesome example](https://github.com/v1a0/sqllex/wiki/SQLite3x-%7C-SIMPLEST-EXAMPLE#simplest-sqlite3x-example)  
 
 # SQLite3x
 ## Examples
