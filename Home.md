@@ -10,7 +10,7 @@ Here you can find some explanations and examples for Sqllex lib. <br>
 
 ## Chapters
 - [About](#About)
-- ### [Examples](#Examples)
+- [Examples](#Examples)
 - [SQLite3x Methods](#SQLite3x)
 
 ---
