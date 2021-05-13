@@ -33,18 +33,21 @@ You can open it (by [sqlitebrowser](https://github.com/sqlitebrowser/sqlitebrows
 Imagine you need save some data about users consist of `id` and `username`. 
 
 Let't ask db to "`create table` `named` `'users'` with `columns`:
-- `'id'` (have to be `integer` and main column in db)
-- `'username'` (have to be `text`-like)". Now type it as code.
+- `'id'` (have to be `integer`)
+- `'username'` (have to be `text`-like and can not be empty)". Now type it as code.
 
 ```python
 db.create_table(
     name='users',
     columns={
-        'id': [INTEGER, PRIMARY_KEY],
-        'username': TEXT
-    }
+        'id': INTEGER,
+        'username': [TEXT, NOT_NULL]
+    },
+    IF_NOT_EXIST=True
 )
 ```
+
+`IF_NOT_EXIST=True` - highly recommend set this argument `True` it'll avoid you an error (in the next runs) if table already exist.
 
 Run it. Done, and results:
 
@@ -127,4 +130,72 @@ Perfect!
 
 ### Little bit more about selects
 
+You have to know that `select` method can be more selective (:D).
+You don't have to select all records from table all the time, you can just add a selection condition like `WHERE`
 
+Lets select all records from table `'users'` records satisfying the condition `id == 2`:
+
+```python
+user2 = db.select(
+    TABLE='users',
+    WHERE=['id', 2]
+)
+
+print(user2)
+```
+
+returns:
+```python
+[2, 'User2']
+```
+
+Well done. How about get records `WHERE` `id == 2`:
+
+```python
+users_345 = db.select(
+    TABLE='users',
+    WHERE=['id', '>', 2]
+)
+
+print(users_345)
+```
+
+We got:
+
+```python
+[[3, 'User3'], [4, 'User4'], [5, 'User5']]
+```
+
+If you need get only `usernames` of records satisfying the condition, set `SELECT` value.
+
+```python
+users_names = db.select(
+    TABLE='users',
+    SELECT='username',
+    WHERE=['id', '>', 2]
+)
+
+print(users_names)
+```
+
+We got:
+
+```python
+['User3', 'User4', 'User5']
+```
+
+Good job!
+
+### Mark up one more table and insert data into it
+
+In 
+
+```python
+print(users_345)
+```
+
+We got:
+
+```python
+[[3, 'User3'], [4, 'User4'], [5, 'User5']]
+```
