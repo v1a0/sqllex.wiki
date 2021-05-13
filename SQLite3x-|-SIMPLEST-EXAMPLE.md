@@ -215,3 +215,25 @@ db.insertmany('some_users', users_345)
 
 <img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_5.png">
 <img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_6.png">
+
+
+### Delete (drop) table
+
+Now lest remove this new table. For this use `drop` method with name of table (`some_users`)
+
+```python
+db.drop('some_users')
+```
+
+<img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_1.png">
+
+Cool.
+
+### Update data in record
+
+As you see in table `users` first record looks not like an other. I guess we have to fix it. Just updater data of this one record.
+
+```python
+
+``` 
+
