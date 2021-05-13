@@ -188,14 +188,30 @@ Good job!
 
 ### Mark up one more table and insert data into it
 
-In 
+Earlier we got many lists of records, one of this `users_345`
 
 ```python
 print(users_345)
 ```
 
-We got:
-
 ```python
 [[3, 'User3'], [4, 'User4'], [5, 'User5']]
 ```
+
+Now create one more table but by `mark up` method. And insert users_345 into it
+
+```python
+new_table = {
+    'some_users': {
+        'id': INTEGER,
+        'username': [TEXT, NOT_NULL]
+    }
+}
+
+db.markup(new_table)
+
+db.insertmany('some_users', users_345)
+```
+
+<img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_5.png">
+<img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_6.png">
