@@ -36,7 +36,7 @@ You can open it (by [sqlitebrowser](https://github.com/sqlitebrowser/sqlitebrows
 ### Let's add table into this database
 Imagine you need save some data about users consist of `id` and `username`. 
 
-Let't ask db to "`create table` `named` `'users'` with `columns`:
+Let's ask db to "`create table` `named` `'users'` with `columns`:
 - `'id'` (have to be `integer`)
 - `'username'` (have to be `text`-like and can not be empty)". Now type it as code.
 
