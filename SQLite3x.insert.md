@@ -72,13 +72,13 @@ db.insert(
 db.insert(
     'users',
     [200, 'Dex2'],
-    OR=IGNORE
+    OR=REPLACE
 )
 
 db.insert(
     'users',
     [300, 'Dex3'],
-    OR=REPLACE
+    OR=ABORT
 )
 
 ```
