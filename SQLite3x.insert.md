@@ -63,6 +63,24 @@ db.insert(
 
 db.insert('user', name="User6")
 
+db.insert(
+    'users',
+    [100, 'Dex1'],
+    OR=IGNORE
+)
+
+db.insert(
+    'users',
+    [200, 'Dex2'],
+    OR=IGNORE
+)
+
+db.insert(
+    'users',
+    [300, 'Dex3'],
+    OR=REPLACE
+)
+
 ```
 
 Read also:
