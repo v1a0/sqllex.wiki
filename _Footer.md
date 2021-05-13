@@ -1,4 +1,4 @@
-## Public SQLite3x methods:
+## All public SQLite3x methods:
 
 ### SQLite3x
 
