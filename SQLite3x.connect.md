@@ -10,7 +10,7 @@
 def connect( ):
 ```
 
-Method to create connection with database, by default (if connection is not exist) temporary connection will be automatically created with try to interact with the database. Without creating persistent connection interacting with database might be slower than with it. Highly recommend to use all the time.
+Method to create connection with database, by default (if connection is not exist) temporary connection will be automatically created with try to interact with the database and destroyed after. Without creating persistent connection interacting with database might be slower than with it. Highly recommend to use all the time.
 
 For example, inserting 1000 values by SQLite3x.insert() method:
 
