@@ -64,14 +64,15 @@ Run it. Done, and results:
 
 ### Awesome table created, it's time to insert some data into it
 
-So `insert` into TABLE called `'users'` next data (record): `user_id` in column `id` and `user_name` in column `username` 
+Take table called `users` (as table_users) and `insert` into this TABLE next data (record): `user_id` in column `id` and `user_name` in column `username` 
 
 ```python
 user_id = 1
 user_name = 'Alex'
 
-db.insert(
-    TABLE='users',
+table_users = db['users']
+
+table_users.insert(
     id=user_id, username=user_name
 )
 ```
@@ -92,9 +93,7 @@ And yup, we're in! So now we'll take it back.
 So `select` ALL (by default) form TABLE named `'users'`, save it into var `users` and print it.
 
 ```python
-users = db.select(
-    TABLE='users'
-)
+users = table_users.select_all()
 
 print(users)    # [1, 'Alex']
 ```
@@ -118,8 +117,7 @@ It's kind of the same as just `insert` one record, but only use `insertmany` met
 users_ids = [2, 3, 4, 5]
 users_names = ['User2', 'User3', 'User4', 'User5']
 
-db.insertmany(
-    TABLE='users',
+table_users.insertmany(
     id=users_ids, username=users_names
 )
 ```
@@ -129,9 +127,7 @@ db.insertmany(
 And select all data from table again:
 
 ```python
-users = db.select(
-    TABLE='users'
-)
+users = table_users.select_all()
 
 print(users)
 ```
@@ -155,8 +151,7 @@ You don't have to select all records from table all the time, you can just add a
 Lets select all records from table `'users'` records satisfying the condition `id == 2`:
 
 ```python
-user2 = db.select(
-    TABLE='users',
+user2 = table_users.select(
     WHERE=['id', 2]
 )
 
@@ -171,8 +166,7 @@ returns:
 Well done. How about get records `WHERE` `id == 2`:
 
 ```python
-users_345 = db.select(
-    TABLE='users',
+users_345 = table_users.select(
     WHERE=['id', '>', 2]
 )
 
@@ -188,8 +182,7 @@ We got:
 If you need get only `usernames` of records satisfying the condition, set `SELECT` value.
 
 ```python
-users_names = db.select(
-    TABLE='users',
+users_names = table_users.select(
     SELECT='username',
     WHERE=['id', '>', 2]
 )
@@ -224,7 +217,7 @@ print(users_345)
 Now create one more table but by `mark up` method. And insert users_345 into it
 
 ```python
-new_table = {
+new_table_scheme = {
     'some_users': {
         'id': INTEGER,
         'username': [TEXT, NOT_NULL]
@@ -233,7 +226,17 @@ new_table = {
 
 db.markup(new_table)
 
-db.insertmany('some_users', users_345)
+new_table = db['new_table']
+
+new_table.insertmany(users_345)
+
+print(db.tables_str)
+```
+
+returns:
+
+```python
+['users', 'some_users']
 ```
 
 <img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_5.png">
@@ -248,7 +251,7 @@ db.insertmany('some_users', users_345)
 Now lest remove this new table. For this use `drop` method with name of table (`some_users`)
 
 ```python
-db.drop('some_users')
+new_table.drop()
 ```
 
 <img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_1.png">
@@ -267,8 +270,7 @@ As you see in table `users` first record looks not like an other. I guess we hav
 <img src="https://github.com/v1a0/imgs/blob/main/sqllex/examples/1/db_4.png">
 
 ```python
-db.update(
-    TABLE='users',
+table_users.update(
     SET=['username', 'User1'],
     WHERE=['id', 1]
 )
