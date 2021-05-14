@@ -9,10 +9,12 @@
 - - select_distinct
 - - select_all
 - [markup](https://github.com/V1A0/sqllex/wiki/SQLite3x.markup)
+- [connect](https://github.com/V1A0/sqllex/wiki/SQLite3x.connect)
 - [create_table](https://github.com/V1A0/sqllex/wiki/SQLite3x.create_table)
 - - create_temp_table
 - - create_temporary_table
 - [delete](https://github.com/V1A0/sqllex/wiki/SQLite3x.delete)
+- [disconnect](https://github.com/V1A0/sqllex/wiki/SQLite3x.disconnect)
 - [drop](https://github.com/V1A0/sqllex/wiki/SQLite3x.drop)
 - get_columns
 - [pragma](https://github.com/V1A0/sqllex/wiki/SQLite3x.pragma)
