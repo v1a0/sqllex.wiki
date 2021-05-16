@@ -14,9 +14,9 @@ Method to create connection with database, by default (if connection is not exis
 
 For example, inserting 1000 values by SQLite3x.insert() method:
 
-    sqllex with connection:	0.231s
-    sqllex without connection:	5.3s
-    just sqlite3:	0.101s
+    sqllex_connect  0.0529s
+    sqllex_without_connect  6.35s
+    sqlite3  0.0156s
 
 
 ## Examples
