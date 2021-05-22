@@ -6,24 +6,25 @@
 
 ## About
 
-Method to execute many SQL scripts
+Method to execute SQL script with values if it has or executing :param request:
 
 ```python
-def executemany(self,
-                script: AnyStr,
-                values: tuple = None,
-                request: SQLRequest = None
-                ) -> Union[List, None]:
+def executemany(
+        self,
+        script: AnyStr = None,
+        values: Tuple = None,
+        request: SQLRequest = None
+) -> Union[List, None]:
+    """
+    Method to execute : param script: with :param values: if it has
+    or executing :param request:
+
+    :param script: single or multiple SQLite script(s), might contains placeholders
+    :param values: Values for placeholders if script contains it
+    :param request: Instead of script and values might execute full request
+    :return: Database answer if it has
+    """
 ```
-
-
->:param script: single or multiple SQLite script(s), might contains placeholders
-
->:param values: Values for placeholders if script contains it
-
->:param request: Instead of script and values might execute full request
-
->:return: Database answer if it has
 
 
 ## Examples
