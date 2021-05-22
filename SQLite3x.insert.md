@@ -9,27 +9,24 @@
 Method to INSERT data into db's table
 
 ```python
-def insert(self,
-               TABLE: AnyStr,
-               *args: InsertData,
-               OR: OrOptionsType = None,
-               WITH: WithType = None,
-               execute: bool = True,
-               **kwargs: Any
-               ) -> Union[None, SQLStatement]:
+def insert(
+        self,
+        TABLE: AnyStr,
+        *args: InsertData,
+        OR: OrOptionsType = None,
+        WITH: WithType = None,
+        execute: bool = True,
+        **kwargs: Any,
+) -> Union[None, SQLStatement]:
+    """
+    INSERT data into db's table
+
+    :param TABLE: Table name for inserting
+    :param OR: Optional parameter. If INSERT failed, type OrOptionsType
+    :param WITH: Optional parameter.
+    :param execute: execute script and return db's answer (True) or return script (False)
+    """
 ```
-
-> :param TABLE: Table name for inserting
-
-> :param *args: Insertable data as args
-
-> :param OR: An optional parameter. If INSERT failed, type OrOptionsType
-
-> :param WITH: Optional parameter.
-
-> :param execute: Execute script and return db's answer (True) or return script (False)
-
-> :param **kwargs: Insertable data as kwargs
 
 
 ## Examples
