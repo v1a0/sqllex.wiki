@@ -9,21 +9,24 @@
 Method to INSERT many values into db's table. The same as regular insert but for lists of inserting values.
 
 ```python
-def insertmany(self,
-               TABLE: AnyStr,
-               *args: Union[list[list], list[tuple], tuple[list], tuple[tuple], list, tuple],
-               execute: bool = True,
-               **kwargs: Any
-               ) -> Union[None, SQLStatement]:
+def insertmany(
+        self,
+        TABLE: AnyStr,
+        *args: Union[List[List], List[Tuple], Tuple[List], Tuple[Tuple], List, Tuple],
+        OR: OrOptionsType = None,
+        execute: bool = True,
+        **kwargs: Any,
+) -> Union[None, SQLStatement]:
+    """
+    INSERT many data into db's table.
+    The same as regular insert but for lists of inserting values
+    :param TABLE: table name for inserting
+    :param OR: Optional parameter. If INSERT failed, type OrOptionsType
+    :param execute: execute script and return db's answer (True) or return script (False)
+    :param args: 1'st way set values for insert
+    :param kwargs: 2'st way set values for insert
+    """
 ```
-
->:param TABLE: Table name for inserting
-
->:param execute: Execute script and return db's answer (True) or return script (False)
-
->:param args: 1'st way set values for insert
-
->:param kwargs: 2'st way set values for insert
 
 
 ## Examples
