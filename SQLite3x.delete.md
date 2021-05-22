@@ -9,25 +9,23 @@
 Method to DELETE FROM table WHERE __something__
 
 ```python
-def delete(self,
-           TABLE: str,
-           WHERE: WhereType = None,
-           WITH: WithType = None,
-           execute: bool = True,
-           **kwargs
-           ) -> Union[None, SQLStatement]:
+    def delete(
+            self,
+            TABLE: str,
+            WHERE: WhereType = None,
+            WITH: WithType = None,
+            execute: bool = True,
+            **kwargs,
+    ) -> Union[None, SQLStatement]:
+        """
+        DELETE FROM table WHERE {something}
+
+        :param TABLE: Table name as string
+        :param WHERE: where_statement
+        :param WITH: with_statement
+        :param execute: execute script and return db's answer (True) or return script (False)
+        """
 ```
-
-
-
-> :param TABLE: Table name as string
-
-> :param WHERE: where_statement
-
-> :param WITH: with_statement
-
->:param execute: Execute script and return db's answer (True) or return script (False)
-
 
 
 ## Examples
