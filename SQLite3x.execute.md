@@ -9,21 +9,21 @@
 Method to execute SQL script
 
 ```python
-def execute(self,
-            script: AnyStr,
-            values: tuple = None,
-            request: SQLRequest = None
-            ) -> Union[List, None]:
+def execute(
+        self,
+        script: AnyStr = None,
+        values: Tuple = None,
+        request: SQLRequest = None
+) -> Union[List, None]:
+    """
+    Child method of _execute_stmt_ method
+
+    :param script: single SQLite script, might contains placeholders
+    :param values: Values for placeholders if script contains it
+    :param request: Instead of script and values might execute full statem
+    :return: Database answer if it has
+    """
 ```
-
->:param script: single SQLite script, might contains placeholders
-
->:param values: Values for placeholders if script contains it
-
->:param request: Instead of script and values might execute full statement
-
->:return: Database answer if it has
-
 
 ## Examples
 
