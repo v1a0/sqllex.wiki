@@ -9,27 +9,27 @@
 Method to UPDATE record in table
 
 ```python
-def update(self,
-               TABLE: AnyStr,
-               SET: Union[list, tuple, dict],
-               WHERE: WhereType,
-               OR: OrOptionsType = None,
-               execute: bool = True,
-               WITH: WithType = None, **kwargs):
+    def update(
+            self,
+            TABLE: AnyStr,
+            SET: Union[List, Tuple, Mapping],
+            WHERE: WhereType,
+            OR: OrOptionsType = None,
+            execute: bool = True,
+            WITH: WithType = None,
+            **kwargs,
+    ):
+        """
+        UPDATE table_name SET column_name=something WHERE x=y and more complex requests
+
+        :param TABLE: Table name
+        :param SET: Column and value to set
+        :param WHERE: where_statement
+        :param OR: Optional parameter. If INSERT failed, type OrOptionsType
+        :param execute: execute script and return db's answer (True) or return script (False)
+        :param WITH: with_statement
+        """
 ```
-
-> :param TABLE: Table name
-
-> :param SET: Value to update
-
-> :param WHERE: Where something
-
-> :param OR: Optional parameter
-
-> :param execute: Execute script and return db's answer if True, return script if False
-
-> :param WITH: with_statement
-
 
 ## Examples
 
