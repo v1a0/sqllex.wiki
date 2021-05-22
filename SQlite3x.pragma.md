@@ -6,18 +6,23 @@
 
 ## About
 
-Method to Set PRAGMA params
+Method to set PRAGMA parameter or send PRAGMA-request
 
 ```python
-def pragma(self,
-           *args: str,
-           **kwargs
-           ) -> Union[List, None]:
+def pragma(
+        self,
+        *args: str,
+        **kwargs
+) -> Union[List, None]:
+    """
+    Set PRAGMA parameter or send PRAGMA-request
+
+    :param args: Might be used like this:
+        > db.pragma("database_list")
+    :param kwargs: Might be used like this:
+        > db.pragma(foreign_keys="ON")
+    """
 ```
-> :param args: Pragma args
-
-> :param kwargs: Pragma kwargs
-
 
 ## Child methods
 
