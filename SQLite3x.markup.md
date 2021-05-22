@@ -6,13 +6,18 @@
 
 ## About
 
-Method to INSERT many values into db's table. Same as [SQLite3x.create_table](https://github.com/V1A0/sqllex/wiki/SQLite3x.create_table)
-
+Mark up table by template
 
 ```python
-def markup(self,
-           template: DBTemplateType
-           ):
+def markup(
+        self,
+        template: DBTemplateType
+):
+    """
+    Mark up table by template
+
+    :param template: Structure of database (DBTemplateType)
+    """
 ```
 
 
