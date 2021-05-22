@@ -9,25 +9,21 @@
 Method to REPLACE data into db's table
 
 ```python
-def replace(self,
-            TABLE: AnyStr,
-            *args: Any,
-            WITH: WithType = None,
-            execute: bool = True,
-            **kwargs: Any
-            ) -> Union[None, SQLStatement]:
+def replace(
+        self,
+        TABLE: AnyStr,
+        *args: Any,
+        WITH: WithType = None,
+        execute: bool = True,
+        **kwargs: Any,
+) -> Union[None, SQLStatement]:
+    """
+    REPLACE data into db's table
+    :param TABLE: Table name for inserting
+    :param WITH: Optional parameter.
+    :param execute: execute script and return db's answer (True) or return script (False)
+    """
 ```
-
-> :param TABLE: Table name for inserting
-
-> :param *args: Replaceable data as args
-
-> :param WITH: Optional parameter.
-
-> :param execute: Execute script and return db's answer (True) or return script (False)
-
-> :param **kwargs: Replaceable data as kwargs
-
 
 ## Examples
 
