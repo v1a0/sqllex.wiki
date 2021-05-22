@@ -9,21 +9,21 @@
 Method to DROP TABLE (IF EXIST)
 
 ```python
-def drop(self,
-         TABLE: AnyStr,
-         IF_EXIST: bool = True,
-         execute: bool = True,
-         **kwargs
-         ):
+    def drop(
+            self,
+            TABLE: AnyStr,
+            IF_EXIST: bool = True,
+            execute: bool = True,
+            **kwargs
+    ):
+        """
+        DROP TABLE (IF EXIST) table_name
+
+        :param TABLE: Table name
+        :param IF_EXIST: Check is table exist (boolean)
+        :param execute: execute script and return db's answer (True) or return script (False)
+        """
 ```
-
-
-> :param TABLE: Table name as string
-
-> :param IF_EXIST: Check is table exist (boolean)
-
->:param execute: Execute script and return db's answer (True) or return script (False)
-
 
 
 ## Examples
