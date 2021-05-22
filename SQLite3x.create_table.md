@@ -6,36 +6,28 @@
 
 ## About
 
-Method to CREATE TABLE, same as [SQLite3x.markup](https://github.com/V1A0/sqllex/wiki/SQLite3x.markup)
-
-Optional:
-
-> CREATE TABLE (IF NOT EXISTS) schema-name.table-name (AS select-stmt) / (column-def table-constraint) (WITHOUT ROWID)
+Method to CREATE TABLE, parent method of [SQLite3x.markup](https://github.com/V1A0/sqllex/wiki/SQLite3x.markup) 
 
 
 ```python
-def create_table(self,
-                 name: AnyStr,
-                 columns: ColumnsType,
-                 if_not_exist: bool = None,
-                 as_: SQLRequest = None,
-                 without_rowid: bool = None
-                 ):
+def create_table(
+        self,
+        name: AnyStr,
+        columns: ColumnsType,
+        IF_NOT_EXIST: bool = None,
+        without_rowid: bool = None,
+):
+    """
+    CREATE TABLE table-name
+    Optional:
+        CREATE TABLE (IF NOT EXISTS) schema-name.table-name
+        (AS select-stmt) / (column-def table-constraint) (WITHOUT ROWID)
+    :param name: Table name
+    :param columns: Columns of table (ColumnsType)
+    :param IF_NOT_EXIST: Turn on/off "IF NOT EXISTS" prefix
+    :param without_rowid:
+    """
 ```
-
->:param name: Table name
-
->:param columns: Columns of table (ColumnsType)
-
->:param if_not_exist: Turn on/off "IF NOT EXISTS" prefix
-
->:param as_:
-
->:param without_rowid:
-
->:param execute: Execute script and return db's answer (True) or return script (False)
-
-
 
 ## Examples
 
