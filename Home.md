@@ -5,7 +5,7 @@
 # Welcome to the Sqllex Wiki! 👋
 
 <br>
-Here you can find some explanations and examples for Sqllex lib. <br>
+Here you can find some explanations and examples of Sqllex ORM <br>
 </div><br>
 
 ## Chapters
