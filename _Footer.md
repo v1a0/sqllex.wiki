@@ -1,1 +1,0 @@
-[sqllex/docs](https://github.com/v1a0/sqllex/blob/main/docs/README.md)
