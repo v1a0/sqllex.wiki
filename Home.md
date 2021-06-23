@@ -4,7 +4,7 @@
 
 # Hey nice to see ya! 👋
 
-# Sqllex Wiki moved to [v1a0.dev/sqllex](v1a0.github.io/sqllex) 
+# Sqllex Wiki moved to [v1a0.dev/sqllex](v1a0.github.io/sqllex/) 
 
 ## Or you can read it right in [sqllex/docs](https://github.com/v1a0/sqllex/blob/main/docs/README.md)
 
